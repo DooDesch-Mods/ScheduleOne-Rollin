@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DooDesch.Compat;
 using HarmonyLib;
 using Il2CppScheduleOne.Persistence.Datas;
 using Il2CppScheduleOne.Storage;
@@ -56,7 +57,15 @@ namespace Rollin.Tuning
         internal static string Serialize(LandVehicle lv)
         {
             if (!HasItems(lv)) return null;
-            return new ItemSet(lv.Storage.ItemSlots).GetJSON();
+            // GetJSON() on 0.4.7 became GetJson(bool prettyPrint) on 0.4.8; both give the same JSON.
+            var set = new ItemSet(lv.Storage.ItemSlots);
+            object json = GameCompat.Is048 ? GameCompat.Call(set, new[] { "GetJson" }, false) : GameCompat.Call(set, new[] { "GetJSON" });
+            if (!(json is string text))
+            {
+                Core.Log.Error("[Cargo] net " + Ids.Of(lv) + ": the trunk contents could not be written as an item set - they are not saved.");
+                return null;
+            }
+            return text;
         }
 
         /// <summary>Host: puts saved contents into a chair once it is spawned.</summary>

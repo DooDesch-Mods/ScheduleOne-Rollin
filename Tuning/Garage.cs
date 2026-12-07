@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using Chassis.Api;
+using DooDesch.Compat;
 using HarmonyLib;
 using Rollin.Chair;
 using Rollin.Net;
@@ -267,9 +268,13 @@ namespace Rollin.Tuning
                 if (!RollinNet.IsHost) return;
                 try
                 {
-                    var approved = __instance.ApprovedBaseLevelPaths;
+                    // 0.4.7: public ApprovedBaseLevelPaths, 0.4.8: private _approvedBaseLevelPaths; the list type differs
+                    // per backend, so it is used through its methods.
+                    object approved = GameCompat.Get<object>(__instance, "_approvedBaseLevelPaths", "ApprovedBaseLevelPaths");
                     if (approved == null) Core.Log.Warning("[Garage] the game has no list of kept files - " + FileName + " may be deleted at the end of the save.");
-                    else if (!approved.Contains(FileName)) approved.Add(FileName);
+                    else if (!(GameCompat.Call(approved, new[] { "Contains" }, FileName) is bool known))
+                        Core.Log.Warning("[Garage] could not ask the game's list of kept files for " + FileName + " - it may be deleted at the end of the save.");
+                    else if (!known) GameCompat.Call(approved, new[] { "Add" }, FileName);
                 }
                 catch (Exception e) { Core.Log.Error("[Garage] could not mark " + FileName + " as kept: " + e); }
                 try { Save(); }

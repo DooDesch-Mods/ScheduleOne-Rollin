@@ -1,4 +1,5 @@
 using System;
+using DooDesch.Compat;
 using HarmonyLib;
 using Rollin.Compat;
 
@@ -119,7 +120,9 @@ namespace Rollin.Chair
         {
             var root = lv.transform;
             lv.vehicleCode = Code;
-            lv.vehicleName = Name;
+            // 0.4.7: string field vehicleName; 0.4.8: a LocalizedString behind the VehicleName getter.
+            if (!GameCompat.SetText(lv, Name, "vehicleName", "_localizedName"))
+                Core.Log.Warning("[Chair] could not set the wheelchair's display name; the hull's own name shows.");
             lv.vehiclePrice = 0f;
             lv.TopSpeed = TopSpeedKmh;
             lv.SpawnAsPlayerOwned = true; // "Enter vehicle" needs it; price 0 keeps it out of the net worth, and only VehicleManager.SpawnVehicle puts a vehicle into the save list.
