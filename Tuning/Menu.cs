@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -33,27 +34,27 @@ namespace Rollin.Tuning
 
         private static readonly (string Label, string Value)[] Paints =
         {
-            ("Stock", ""),
-            ("Hot Pink", "FF3EA5,metallic"),
-            ("Toxic Lime", "7CFF2E,classic"),
-            ("Gold", "FFC423,chrome"),
-            ("Chrome", "D9DDE3,chrome"),
-            ("Matte Black", "151515,matte"),
-            ("Candy Red", "C8102E,metallic"),
-            ("Baby Blue", "8FD3FF,classic"),
-            ("Royal Purple", "7A2BD9,metallic"),
-            ("Hospital Green", "8FBFA5,matte"),
+            (L10n.N("Stock"), ""),
+            (L10n.N("Hot Pink"), "FF3EA5,metallic"),
+            (L10n.N("Toxic Lime"), "7CFF2E,classic"),
+            (L10n.N("Gold"), "FFC423,chrome"),
+            (L10n.N("Chrome"), "D9DDE3,chrome"),
+            (L10n.N("Matte Black"), "151515,matte"),
+            (L10n.N("Candy Red"), "C8102E,metallic"),
+            (L10n.N("Baby Blue"), "8FD3FF,classic"),
+            (L10n.N("Royal Purple"), "7A2BD9,metallic"),
+            (L10n.N("Hospital Green"), "8FBFA5,matte"),
         };
 
         private static readonly (string Label, string Value)[] Neons =
         {
-            ("Off", ""),
-            ("Pink", "FF2EC4,fblr"),
-            ("Cyan", "2EF2FF,fblr"),
-            ("Green", "39FF14,fblr"),
-            ("Red", "FF1A1A,fblr"),
-            ("Purple", "9B30FF,fblr"),
-            ("White", "FFFFFF,fblr"),
+            (L10n.N("Off"), ""),
+            (L10n.N("Pink"), "FF2EC4,fblr"),
+            (L10n.N("Cyan"), "2EF2FF,fblr"),
+            (L10n.N("Green"), "39FF14,fblr"),
+            (L10n.N("Red"), "FF1A1A,fblr"),
+            (L10n.N("Purple"), "9B30FF,fblr"),
+            (L10n.N("White"), "FFFFFF,fblr"),
         };
 
         private static List<Row> _rows;
@@ -68,9 +69,9 @@ namespace Rollin.Tuning
         internal static void Init()
         {
             var cat = MelonLoader.MelonPreferences.CreateCategory("Rollin", "Rollin");
-            _key = cat.CreateEntry("GarageKey", KeyCode.R, "Garage key", "Opens and closes the tuning menu while you drive a wheelchair.");
+            _key = cat.CreateEntry("GarageKey", KeyCode.R, L10n.T("Garage key"), L10n.T("Opens and closes the tuning menu while you drive a wheelchair."));
             Core.Log.Msg("[Menu] garage key: " + Key + ".");
-            ChassisApi.AddKeyHint("rollin.garage", "Tuning", c => c.Driver && WheelchairType.Is(c.Vehicle), () => Key);
+            ChassisApi.AddKeyHint("rollin.garage", L10n.N("Tuning"), c => c.Driver && WheelchairType.Is(c.Vehicle), () => Key);
         }
 
         internal static void Reset()
@@ -214,18 +215,18 @@ namespace Rollin.Tuning
         {
             if (_rows != null) return;
             _rows = new List<Row>();
-            var paint = new Row { Label = "Paint", Key = "paint" };
-            var paint2 = new Row { Label = "Trim Paint", Key = "paint2" };
+            var paint = new Row { Label = L10n.N("Paint"), Key = "paint" };
+            var paint2 = new Row { Label = L10n.N("Trim Paint"), Key = "paint2" };
             foreach (var p in Paints) { paint.Options.Add(new KeyValuePair<string, string>(p.Label, p.Value)); paint2.Options.Add(new KeyValuePair<string, string>(p.Label, p.Value)); }
             _rows.Add(paint);
             _rows.Add(paint2);
-            var neon = new Row { Label = "Neon", Key = "neon" };
+            var neon = new Row { Label = L10n.N("Neon"), Key = "neon" };
             foreach (var n in Neons) neon.Options.Add(new KeyValuePair<string, string>(n.Label, n.Value));
             _rows.Add(neon);
-            var horn = new Row { Label = "Horn", Key = "horn" };
-            horn.Options.Add(new KeyValuePair<string, string>("Stock", ""));
+            var horn = new Row { Label = L10n.N("Horn"), Key = "horn" };
+            horn.Options.Add(new KeyValuePair<string, string>(L10n.N("Stock"), ""));
             foreach (var h in Horns.All) horn.Options.Add(new KeyValuePair<string, string>(h.Label, h.Name));
-            horn.Options.Add(new KeyValuePair<string, string>("Bicycle Horn", Sounds.BicycleHorn));
+            horn.Options.Add(new KeyValuePair<string, string>(L10n.N("Bicycle Horn"), Sounds.BicycleHorn));
             _rows.Add(horn);
             foreach (string slot in PartSlots) AddSlot(slot);
             foreach (string slot in StageSlots) AddSlot(slot);
@@ -234,13 +235,32 @@ namespace Rollin.Tuning
         private static void AddSlot(string slot)
         {
             var row = new Row { Label = Title(slot), Key = "part." + slot };
-            row.Options.Add(new KeyValuePair<string, string>("Stock", ""));
+            row.Options.Add(new KeyValuePair<string, string>(L10n.N("Stock"), ""));
             foreach (var p in Parts.All) if (string.Equals(p.Slot, slot, StringComparison.OrdinalIgnoreCase)) row.Options.Add(new KeyValuePair<string, string>(p.Label, p.Id));
             if (row.Options.Count > 1) _rows.Add(row);
             else Core.Log.Warning("[Menu] slot '" + slot + "' has no parts - no row for it.");
         }
 
-        private static string Title(string slot) => slot.Length == 0 ? slot : char.ToUpperInvariant(slot[0]) + slot.Substring(1);
+        private static string Title(string slot) => slot switch
+        {
+            "spoiler" => L10n.N("Spoiler"),
+            "booster" => L10n.N("Booster"),
+            "exhaust" => L10n.N("Exhaust"),
+            "rims" => L10n.N("Rims"),
+            "hat" => L10n.N("Hat"),
+            "mascot" => L10n.N("Mascot"),
+            "roof" => L10n.N("Roof"),
+            "lights" => L10n.N("Lights"),
+            "audio" => L10n.N("Audio"),
+            "cargo" => L10n.N("Cargo"),
+            "engine" => L10n.N("Engine"),
+            "brakes" => L10n.N("Brakes"),
+            "suspension" => L10n.N("Suspension"),
+            "tyres" => L10n.N("Tyres"),
+            "steering" => L10n.N("Steering"),
+            "weight" => L10n.N("Weight"),
+            _ => slot.Length == 0 ? slot : char.ToUpperInvariant(slot[0]) + slot.Substring(1),
+        };
 
         // ---- drawing -----------------------------------------------------------------------------------------------
 
@@ -248,16 +268,16 @@ namespace Rollin.Tuning
         {
             if (_body == null || _lv == null) return;
             var sb = new StringBuilder();
-            sb.Append("<size=130%><b>ROLLIN GARAGE</b></size>\n<color=#9AA3AD><size=80%>W/S row   A/D change   " + Key + " close   Free of charge</size></color>\n\n");
+            sb.Append("<size=130%><b>").Append(L10n.T("ROLLIN GARAGE")).Append("</b></size>\n<color=#9AA3AD><size=80%>").Append(L10n.T("W/S row   A/D change   {0} close   Free of charge", Key)).Append("</size></color>\n\n");
             for (int i = 0; i < _rows.Count; i++)
             {
                 var row = _rows[i];
                 string value = Current(row.Key);
                 int idx = IndexOf(row, value);
-                string label = idx >= 0 ? row.Options[idx].Key : value;
+                string label = idx >= 0 ? L10n.T(row.Options[idx].Key) : value;
                 bool sel = i == _row;
                 if (i == 4 || i == 4 + PartSlotsShown()) sb.Append("<size=40%> </size>\n");
-                sb.Append(sel ? "<color=#FFD24A>> " : "<color=#D8DEE6>  ").Append(row.Label).Append("</color>");
+                sb.Append(sel ? "<color=#FFD24A>> " : "<color=#D8DEE6>  ").Append(L10n.T(row.Label)).Append("</color>");
                 sb.Append("<pos=46%>").Append(sel ? "<color=#FFD24A>< " : "<color=#8D96A0>").Append(label).Append(sel ? " ></color>" : "</color>").Append('\n');
             }
             var stats = ChassisApi.TuningStatsOf(_lv);

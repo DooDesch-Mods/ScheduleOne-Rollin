@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using Chassis.Api;
@@ -72,15 +73,15 @@ namespace Rollin.Tuning
         internal static IEnumerable<TuningPart> Parts()
         {
             // ---- rims: car wheels from the game, cut to the chair's wheel size -------------------------------------
-            yield return Rims("rollin_rims_sport", "Sports Rims", 1200, GameMeshes.RimSport, null);
-            yield return Rims("rollin_rims_muscle", "Muscle Rims", 1600, GameMeshes.RimMuscle, new TuningStats { Grip = 1.1f });
+            yield return Rims("rollin_rims_sport", L10n.N("Sports Rims"), 1200, GameMeshes.RimSport, null);
+            yield return Rims("rollin_rims_muscle", L10n.N("Muscle Rims"), 1600, GameMeshes.RimMuscle, new TuningStats { Grip = 1.1f });
 
             // ---- exhaust: two straight pipes under the seat, out past the backrest ------------------------------------
-            yield return Part("rollin_exhaust_twin", "exhaust", "Twin Tailpipes", 900, TwinExhaust, new TuningStats { EnginePitch = 0.85f });
+            yield return Part("rollin_exhaust_twin", "exhaust", L10n.N("Twin Tailpipes"), 900, TwinExhaust, new TuningStats { EnginePitch = 0.85f });
 
             // ---- cargo: a moving box from the game's storage, flush under the seat --------------------------------
             // It opens as the chair's boot (Cargo).
-            yield return Part("rollin_box", "cargo", "Moving Box", 30, root =>
+            yield return Part("rollin_box", "cargo", L10n.N("Moving Box"), 30, root =>
             {
                 var box = Game(root, GameMeshes.Box, new Vector3(0f, SeatUnderside, 0.02f), new Vector3(0f, 12f, 0f), 0.26f, Axis.Longest, Anchor.Top);
                 if (box == null) { Core.Log.Warning("[Models] no moving box mesh - the box cannot be opened."); return; }
@@ -89,16 +90,16 @@ namespace Rollin.Tuning
 
             // ---- booster: a jerry can strapped to the back of the backrest -------------------------------------------
             // The can is the nitro bottle: it adds no speed of its own, the nitro key does (Chair.Boost).
-            yield return Part("rollin_jerrycan", "booster", "Jerry Can Rocket", 15000, JerryCanRocket, null);
+            yield return Part("rollin_jerrycan", "booster", L10n.N("Jerry Can Rocket"), 15000, JerryCanRocket, null);
 
             // ---- spoiler: a wing on two struts on the push handles ----------------------------------------------------
-            yield return Part("rollin_wing", "spoiler", "Handle Wing", 2500, Wing, new TuningStats { Grip = 1.1f });
+            yield return Part("rollin_wing", "spoiler", L10n.N("Handle Wing"), 2500, Wing, new TuningStats { Grip = 1.1f });
 
             // ---- lights: the police lightbar, shrunk onto a pole behind the head -------------------------------------
-            yield return Part("rollin_lightbar", "lights", "Police Lightbar", 8000, Lightbar, null);
+            yield return Part("rollin_lightbar", "lights", L10n.N("Police Lightbar"), 8000, Lightbar, null);
 
             // ---- roof: the NPC umbrella on the pole, over the rider's head -------------------------------------------
-            yield return Part("rollin_umbrella", "roof", "Sun Umbrella", 60, root =>
+            yield return Part("rollin_umbrella", "roof", L10n.N("Sun Umbrella"), 60, root =>
             {
                 // The pole runs up into the canopy, through the umbrella's own short shaft.
                 Pole(root, UmbrellaFoot + 0.22f);
@@ -106,16 +107,16 @@ namespace Rollin.Tuning
             }, new TuningStats { Mass = 0.9f });
 
             // ---- audio: the game's radio lengthwise on the left armrest, speaker facing out -------------------------
-            yield return Part("rollin_radio", "audio", "Armrest Radio", 700, root =>
+            yield return Part("rollin_radio", "audio", L10n.N("Armrest Radio"), 700, root =>
                 Pulsing(Game(root, GameMeshes.Radio, new Vector3(-0.29f, 0.72f, 0.15f), new Vector3(0f, -90f, 0f), 0.18f, Axis.Longest, Anchor.Bottom, ownAxes: true)),
                 null);
 
             // ---- mascot: the garden gnome on the seat between the rider's thighs, looking ahead ----------------------
-            yield return Part("rollin_gnome", "mascot", "Garden Gnome", 3, root =>
+            yield return Part("rollin_gnome", "mascot", L10n.N("Garden Gnome"), 3, root =>
                 Game(root, GameMeshes.Gnome, new Vector3(0f, 0.52f, 0.16f), Vector3.zero, 0.24f, Axis.Height, Anchor.Bottom, upBy: "Hat", faceBy: "Beard"), null);
 
             // ---- hat: the gnome's hat on the rider's head ------------------------------------------------------------
-            yield return Part("rollin_hat_gnome", "hat", "Gnome Hat", 420, root => HatPiece(root, GameMeshes.Gnome, "Hat", 0.2f, Axis.Widest, 0.02f), null);
+            yield return Part("rollin_hat_gnome", "hat", L10n.N("Gnome Hat"), 420, root => HatPiece(root, GameMeshes.Gnome, "Hat", 0.2f, Axis.Widest, 0.02f), null);
         }
 
         // ---- part builders -----------------------------------------------------------------------------------------

@@ -40,6 +40,8 @@
     <!-- Chassis from source when a checkout exists; pass -p:ChassisProject=... to build against a Chassis worktree. -->
     <ChassisProject Condition="'$(ChassisProject)' == ''">$(MSBuildThisFileDirectory)../Chassis/Chassis.csproj</ChassisProject>
   </PropertyGroup>
+  <!-- Shared gettext-style localization (DooDesch.Localization.L10n); after the Workspace Remove above. -->
+  <Import Project="$(WorkspaceLibPath)/../build/L10n.props" Condition="Exists('$(WorkspaceLibPath)/../build/L10n.props')" />
   <ItemGroup>
     <Reference Include="MelonLoader"><HintPath>$(MelonLoaderPath)/MelonLoader.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(MelonLoaderPath)/0Harmony.dll</HintPath><Private>false</Private></Reference>
