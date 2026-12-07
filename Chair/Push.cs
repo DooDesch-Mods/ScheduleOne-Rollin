@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System.Collections.Generic;
 using System.Globalization;
 using Chassis.Api;
@@ -63,7 +64,7 @@ namespace Rollin.Chair
             box.size = TriggerSize;
             var io = go.AddComponent<InteractableObject>();
             io.MaxInteractionRange = 2.5f;
-            io.SetMessage("Push");
+            io.SetMessage(L10n.T("Push"));
             io.onHovered.AddListener((UnityAction)(() => Hovered(lv, io)));
             io.onInteractStart.AddListener((UnityAction)(() => Interacted(lv)));
         }
@@ -71,7 +72,7 @@ namespace Rollin.Chair
         private static void Hovered(LandVehicle lv, InteractableObject io)
         {
             bool can = lv != null && lv.IsOccupied && !_pushers.ContainsKey(Ids.Of(lv)) && !LocalPushing;
-            io.SetMessage("Push");
+            io.SetMessage(L10n.T("Push"));
             io.SetInteractableState(can ? InteractableObject.EInteractableState.Default : InteractableObject.EInteractableState.Disabled);
         }
 

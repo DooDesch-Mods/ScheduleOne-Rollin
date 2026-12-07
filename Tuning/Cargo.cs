@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
@@ -44,7 +45,7 @@ namespace Rollin.Tuning
             int before = slots != null ? slots.Count : 0;
             if (slots != null) while (slots.Count > Slots) slots.RemoveAt(slots.Count - 1);
             st.SlotCount = Slots;
-            st.StorageEntityName = BoxName;
+            st.StorageEntityName = L10n.T(BoxName);
             st.AccessSettings = StorageEntity.EAccessSettings.Full;
             st.MaxAccessDistance = 3f;
             Core.Log.Msg("[Cargo] net " + Ids.Of(lv) + ": trunk is the Moving Box, " + before + " -> " + (slots != null ? slots.Count : 0) + " slot(s), open to everyone.");
@@ -115,7 +116,7 @@ namespace Rollin.Tuning
             col.size = size;
             var io = go.AddComponent<InteractableObject>();
             io.MaxInteractionRange = 2.5f;
-            io.SetMessage("Open " + BoxName);
+            io.SetMessage(L10n.T("Open {0}", L10n.T(BoxName)));
             io.SetInteractableState(InteractableObject.EInteractableState.Default);
             io.onHovered.AddListener((UnityAction)(() => Hovered(io)));
             io.onInteractStart.AddListener((UnityAction)(() => Open(io)));
@@ -185,7 +186,7 @@ namespace Rollin.Tuning
         private static void Hovered(InteractableObject io)
         {
             string why = Blocked(io, out _);
-            io.SetMessage(why ?? "Open " + BoxName);
+            io.SetMessage(why ?? L10n.T("Open {0}", L10n.T(BoxName)));
             io.SetInteractableState(why == null ? InteractableObject.EInteractableState.Default : InteractableObject.EInteractableState.Invalid);
         }
 
@@ -194,10 +195,10 @@ namespace Rollin.Tuning
         {
             st = null;
             var lv = io != null ? io.GetComponentInParent<LandVehicle>() : null;
-            if (lv == null || lv.Storage == null) return "No storage";
+            if (lv == null || lv.Storage == null) return L10n.T("No storage");
             st = lv.Storage;
-            if (Mathf.Abs(lv.Speed_Kmh) > StandKmh) return "Stop to open";
-            if (!st.CanBeOpened()) return "In use";
+            if (Mathf.Abs(lv.Speed_Kmh) > StandKmh) return L10n.T("Stop to open");
+            if (!st.CanBeOpened()) return L10n.T("In use");
             return null;
         }
 

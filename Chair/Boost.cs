@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -65,15 +66,15 @@ namespace Rollin.Chair
         internal static void Init()
         {
             var cat = MelonPreferences.CreateCategory("Rollin", "Rollin");
-            _normal = cat.CreateEntry("SpeedNormal", 1.2f, "Normal speed", "Speed of the chair without sprint or nitro. 1 is the speed of Rollin 1.0.");
-            _sprint = cat.CreateEntry("SpeedSprint", 1.7f, "Sprint speed", "Speed while you hold the sprint key. It costs stamina like the skateboard push.");
-            _nitro = cat.CreateEntry("SpeedNitro", 2.2f, "Nitro speed", "Speed while you hold the nitro key. Needs the Jerry Can Rocket booster.");
-            _nitroKey = cat.CreateEntry("NitroKey", KeyCode.LeftControl, "Nitro key", "Hold it while you drive a wheelchair with the Jerry Can Rocket.");
-            _nitroSeconds = cat.CreateEntry("NitroSeconds", 10f, "Nitro duration", "Seconds a full nitro tank lasts.");
-            _rechargeSeconds = cat.CreateEntry("NitroRechargeSeconds", 30f, "Nitro recharge", "Seconds an empty nitro tank needs to fill up again.");
+            _normal = cat.CreateEntry("SpeedNormal", 1.2f, L10n.T("Normal speed"), L10n.T("Speed of the chair without sprint or nitro. 1 is the speed of Rollin 1.0."));
+            _sprint = cat.CreateEntry("SpeedSprint", 1.7f, L10n.T("Sprint speed"), L10n.T("Speed while you hold the sprint key. It costs stamina like the skateboard push."));
+            _nitro = cat.CreateEntry("SpeedNitro", 2.2f, L10n.T("Nitro speed"), L10n.T("Speed while you hold the nitro key. Needs the Jerry Can Rocket booster."));
+            _nitroKey = cat.CreateEntry("NitroKey", KeyCode.LeftControl, L10n.T("Nitro key"), L10n.T("Hold it while you drive a wheelchair with the Jerry Can Rocket."));
+            _nitroSeconds = cat.CreateEntry("NitroSeconds", 10f, L10n.T("Nitro duration"), L10n.T("Seconds a full nitro tank lasts."));
+            _rechargeSeconds = cat.CreateEntry("NitroRechargeSeconds", 30f, L10n.T("Nitro recharge"), L10n.T("Seconds an empty nitro tank needs to fill up again."));
             Core.Log.Msg("[Boost] speeds normal x" + F(NormalFactor) + ", sprint x" + F(SprintFactor) + ", nitro x" + F(NitroFactor)
                 + "; nitro key " + NitroKey + ", " + F(NitroSeconds) + " s per tank, " + F(RechargeSeconds) + " s to refill.");
-            ChassisApi.AddKeyHint("rollin.nitro", "Nitro", c => c.Driver && WheelchairType.Is(c.Vehicle) && HasBooster(c.Vehicle), () => NitroKey);
+            ChassisApi.AddKeyHint("rollin.nitro", L10n.N("Nitro"), c => c.Driver && WheelchairType.Is(c.Vehicle) && HasBooster(c.Vehicle), () => NitroKey);
         }
 
         internal static void Reset()
@@ -194,7 +195,7 @@ namespace Rollin.Chair
             if (step != _shownTank)
             {
                 _shownTank = step;
-                if (booster) ChassisApi.AddKeyHint("rollin.nitro", "Nitro " + (step * 10) + "%", c => c.Driver && WheelchairType.Is(c.Vehicle) && HasBooster(c.Vehicle), () => NitroKey);
+                if (booster) ChassisApi.AddKeyHint("rollin.nitro", L10n.T("Nitro {0}%", step * 10), c => c.Driver && WheelchairType.Is(c.Vehicle) && HasBooster(c.Vehicle), () => NitroKey);
             }
         }
 

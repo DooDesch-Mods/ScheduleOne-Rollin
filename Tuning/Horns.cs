@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using Chassis.Api;
@@ -22,11 +23,11 @@ namespace Rollin.Tuning
 
         internal static readonly List<Horn> All = new List<Horn>
         {
-            new Horn { Name = "rollin_clown", Label = "Clown Horn", Make = Clown },
-            new Horn { Name = "rollin_duck", Label = "Rubber Duck", Make = Duck },
-            new Horn { Name = "rollin_train", Label = "Freight Train", Make = Train },
-            new Horn { Name = "rollin_charge", Label = "Charge!", Make = Charge },
-            new Horn { Name = "rollin_cucaracha", Label = "La Cucaracha", Make = Cucaracha },
+            new Horn { Name = "rollin_clown", Label = L10n.N("Clown Horn"), Make = Clown },
+            new Horn { Name = "rollin_duck", Label = L10n.N("Rubber Duck"), Make = Duck },
+            new Horn { Name = "rollin_train", Label = L10n.N("Freight Train"), Make = Train },
+            new Horn { Name = "rollin_charge", Label = L10n.N("Charge!"), Make = Charge },
+            new Horn { Name = "rollin_cucaracha", Label = L10n.N("La Cucaracha"), Make = Cucaracha },
         };
 
         internal static void RegisterAll()

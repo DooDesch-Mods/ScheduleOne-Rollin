@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -144,7 +145,7 @@ namespace Rollin.Chair
             box.size = TriggerSize;
             var io = go.AddComponent<InteractableObject>();
             io.MaxInteractionRange = 2.5f;
-            io.SetMessage("Sit");
+            io.SetMessage(L10n.T("Sit"));
             io.SetInteractableState(InteractableObject.EInteractableState.Default);
             string key = prop.Key;
             io.onHovered.AddListener((UnityAction)(() => Hovered(key, io)));
@@ -162,7 +163,7 @@ namespace Rollin.Chair
         private static void Hovered(string key, InteractableObject io)
         {
             bool free = _props.TryGetValue(key, out var p) && !p.Hidden;
-            io.SetMessage("Sit");
+            io.SetMessage(L10n.T("Sit"));
             io.SetInteractableState(free ? InteractableObject.EInteractableState.Default : InteractableObject.EInteractableState.Disabled);
         }
 
