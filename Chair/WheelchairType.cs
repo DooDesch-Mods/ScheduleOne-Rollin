@@ -121,7 +121,7 @@ namespace Rollin.Chair
             var root = lv.transform;
             lv.vehicleCode = Code;
             // 0.4.7: string field vehicleName; 0.4.8: a LocalizedString behind the VehicleName getter.
-            if (!GameCompat.SetText(lv, Name, "vehicleName", "_localizedName"))
+            if (!GameCompat.SetVehicleName(lv, Name))
                 Core.Log.Warning("[Chair] could not set the wheelchair's display name; the hull's own name shows.");
             lv.vehiclePrice = 0f;
             lv.TopSpeed = TopSpeedKmh;
