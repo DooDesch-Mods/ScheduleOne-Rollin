@@ -4,6 +4,12 @@ All notable changes to Rollin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project adheres to Semantic Versioning.
 
+## [1.2.1] - 2026-12-23
+
+### Fixed
+
+- Game 0.4.8 beta: the prompts to sit, push and open the cargo box show again.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
