@@ -123,7 +123,7 @@ namespace Rollin.Tuning
             var col = go.AddComponent<BoxCollider>();
             col.isTrigger = true;
             col.size = size;
-            var io = go.AddComponent<InteractableObject>();
+            var io = go.AddInteraction();
             io.MaxInteractionRange = 2.5f;
             io.SetMessage(L10n.T("Open {0}", L10n.T(BoxName)));
             io.SetInteractableState(InteractableObject.EInteractableState.Default);
