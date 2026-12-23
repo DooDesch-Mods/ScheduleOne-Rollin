@@ -143,7 +143,7 @@ namespace Rollin.Chair
             var box = go.AddComponent<BoxCollider>();
             box.isTrigger = true;
             box.size = TriggerSize;
-            var io = go.AddComponent<InteractableObject>();
+            var io = go.AddInteraction();
             io.MaxInteractionRange = 2.5f;
             io.SetMessage(L10n.T("Sit"));
             io.SetInteractableState(InteractableObject.EInteractableState.Default);
