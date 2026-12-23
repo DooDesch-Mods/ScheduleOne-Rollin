@@ -15,7 +15,7 @@
 ![Needs Chassis](https://img.shields.io/badge/needs-Chassis-orange)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/rollin.svg)](https://polyfill.doomods.com/mod/rollin)
 
-[![MLVScan Rollin.dll](https://mlvscan.com/attestations/att_iZRN0cctPjDWx0wJcoarj4e_/badge.svg)](https://mlvscan.com/attestations/att_iZRN0cctPjDWx0wJcoarj4e_)
+[![MLVScan Rollin.dll](https://mlvscan.com/attestations/att_la66MYZAx06aOq0nBh4a6qFk/badge.svg)](https://mlvscan.com/attestations/att_la66MYZAx06aOq0nBh4a6qFk)
 
 ![Rollin](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Rollin/main/docs/img/header.jpg)
 
