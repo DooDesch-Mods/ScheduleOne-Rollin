@@ -5,6 +5,7 @@ using System.Globalization;
 using Chassis.Api;
 using HarmonyLib;
 using MelonLoader;
+using Rollin.Compat;
 using Rollin.Net;
 
 namespace Rollin.Chair
@@ -248,7 +249,7 @@ namespace Rollin.Chair
                     float at = Mathf.Abs(speed) / f;
                     if (speed < -0.1f && thr < 0f) at /= __instance.reverseMultiplier;
                     float torque = thr * f * __instance.motorTorque.Evaluate(at) * __instance.diffGearing / 2f;
-                    foreach (var wc in __instance.driveWheels) if (wc != null) wc.motorTorque = torque;
+                    __instance.SetDriveTorque(torque);
                 }
                 catch (Exception e)
                 {

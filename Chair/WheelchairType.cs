@@ -221,9 +221,7 @@ namespace Rollin.Chair
             Place(lv, rl, new Vector3(-BigWheel.x, BigWheel.y, BigWheel.z), BigRadius, RimLeft);
             Place(lv, rr, BigWheel, BigRadius, RimRight);
 
-            lv.driveWheels = Interop.Arr(rl.wheelCollider, rr.wheelCollider);
-            lv.steerWheels = Interop.Arr(fl.wheelCollider, fr.wheelCollider);
-            lv.handbrakeWheels = Interop.Arr(rl.wheelCollider, rr.wheelCollider);
+            lv.SetWheelRoles(fl, fr, rl, rr);
         }
 
         /// <summary>
