@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Chassis.Api;
+using DooDesch.Compat;
 using HarmonyLib;
 using Rollin.Chair;
 using Rollin.Net;
@@ -353,7 +354,7 @@ namespace Rollin.Debugging
                 {
                     var im = Singleton<InteractionManager>.Instance;
                     var h = im != null ? im.HoveredInteractableObject : null;
-                    Say("box hover: " + (h == null ? "nothing" : h.name + " '" + h.message + "' state " + h.interactionState));
+                    Say("box hover: " + (h == null ? "nothing" : h.name + " '" + GameCompat.Get<string>(h, "_currentMessage", "message") + "' state " + h.interactionState));
                     return;
                 }
                 case "press":
